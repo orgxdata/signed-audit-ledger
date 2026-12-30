@@ -1,0 +1,38 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install -r requirements.lock
+      - run: python -m unittest discover -s tests -v
+      - name: Offline fictional acceptance demo
+        run: python -m oiscal demo --directory "$RUNNER_TEMP/ois-cal-demo"
+      - name: Public-only verification
+        run: python -m oiscal.verify --events "$RUNNER_TEMP/ois-cal-demo/evidence/events.jsonl" --trust "$RUNNER_TEMP/ois-cal-demo/evidence/trust.json" --checkpoint "$RUNNER_TEMP/ois-cal-demo/evidence/checkpoint.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fictional-public-evidence
+          path: |
+            ${{ runner.temp }}/ois-cal-demo/evidence/
+            ${{ runner.temp }}/ois-cal-demo/report.json
+          retention-days: 7
+  windows-core:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install -r requirements.lock
+      - run: python -m unittest discover -s tests -p test_core.py -v
+      - run: python -m unittest discover -s tests -p test_vectors.py -v

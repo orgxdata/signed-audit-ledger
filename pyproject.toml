@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools==84.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ois-cal"
+version = "0.2.0"
+description = "Experimental portable cryptographic accountability ledger; not canonical OIS"
+requires-python = ">=3.11"
+dependencies = ["cryptography==50.0.2"]
+
+[project.scripts]
+oiscal = "oiscal.cli:main"
+oiscal-verify = "oiscal.verify:main"
+
+[tool.setuptools]
+packages = ["oiscal"]

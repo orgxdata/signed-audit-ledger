@@ -1,0 +1,4 @@
+# Tested runtime versions; Python 3.12 on Linux. No network needed after installation.
+cryptography==50.0.2
+cffi==2.1.1
+pycparser==3.11

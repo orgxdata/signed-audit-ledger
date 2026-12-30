@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "repository_id": 0,
+  "repository": "OWNER/REPO",
+  "base_branch": "main",
+  "protected_prefixes": [
+    "examples/protected/",
+    ".github/",
+    ".ois-cal/",
+    "oiscal/",
+    "scripts/",
+    "pyproject.toml",
+    "requirements.lock"
+  ],
+  "approver_ids": [],
+  "quorum": 1
+}

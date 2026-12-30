@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.private.pem
+*.key
+*.sqlite
+*.sqlite-*
+*.filesystem.lock
+.venv/
+build/
+dist/
+*.egg-info/

@@ -1,0 +1,10 @@
+{
+  "repository": {
+    "id": 0,
+    "full_name": "OWNER/REPO"
+  },
+  "protected_paths": [
+    "examples/protected/ai-governance-policy.md",
+    "examples/protected/agent.json"
+  ]
+}

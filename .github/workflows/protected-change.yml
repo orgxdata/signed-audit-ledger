@@ -1,0 +1,32 @@
+name: Protected change assistance
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  protected-change:
+    if: github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout trusted base only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Require an independent exact-head human review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python -I oiscal/github_check.py --policy .ois-cal/review-policy.json --pr "$PR_NUMBER" --head "$EXPECTED_HEAD" --out "$RUNNER_TEMP/decision.json"
+      - name: Export advisory decision (no signing keys)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: advisory-decision-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/decision.json
+          if-no-files-found: warn
+          retention-days: 30
